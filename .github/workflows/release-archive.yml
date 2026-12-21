@@ -29,7 +29,7 @@ jobs:
         run: |
           sha="${GITHUB_SHA:0:7}"
           stamp="$(date -u +%Y%m%d-%H%M%S)"
-          name="lowcoware-github-io-${stamp}-${sha}"
+          name="iamthelaughingsun-github-io-${stamp}-${sha}"
           git archive --format=zip -o "${name}.zip" --prefix="${name}/" HEAD
           echo "name=${name}" >> "$GITHUB_OUTPUT"
           echo "sha=${sha}" >> "$GITHUB_OUTPUT"

@@ -1,4 +1,4 @@
 User-Agent: *
 Disallow:
 
-Sitemap: https://lowcoware.ru/sitemap.xml
+Sitemap: https://iamthelaughingsun.github.io/sitemap.xml

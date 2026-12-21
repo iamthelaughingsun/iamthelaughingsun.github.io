@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const title = 'Портфолио • Аки'
 const description = 'Full-stack & Mobile разработчик из Москвы. Vue, React, Python, Go, Flutter, Swift, Kotlin.'
-const url = 'https://lowcoware.ru'
+const url = 'https://iamthelaughingsun.github.io'
 
 useSeoMeta({
   title,
@@ -11,7 +11,7 @@ useSeoMeta({
   ogUrl: url,
   ogType: 'website',
   ogLocale: 'ru_RU',
-  ogSiteName: 'lowcoware.ru',
+  ogSiteName: 'iamthelaughingsun.github.io',
   ogImage: `${url}/icon-512.png`,
   ogImageWidth: 512,
   ogImageHeight: 512,

@@ -20,9 +20,9 @@ const uvLabel = computed(() => {
 const socials = [
   { label: 'Telegram', href: 'https://t.me/lwcwr', icon: '/icons/telegram.svg', wide: false },
   { label: 'Discord', href: 'https://discordapp.com/users/662613337288212496', icon: '/icons/discord.svg', wide: false },
-  { label: 'VK', href: 'https://vk.com/lowcoware', icon: '/icons/vk.svg', wide: false },
-  { label: 'GitHub', href: 'https://github.com/lowcoware', icon: '/icons/github.svg', wide: false },
-  { label: 'work.lowcoware@gmail.com', href: 'mailto:work.lowcoware@gmail.com', icon: '/icons/mail.svg', wide: true },
+  { label: 'VK', href: 'https://vk.com/iamthelaughingsun', icon: '/icons/vk.svg', wide: false },
+  { label: 'GitHub', href: 'https://github.com/iamthelaughingsun', icon: '/icons/github.svg', wide: false },
+  { label: 'work.iamthelaughingsun@gmail.com', href: 'mailto:work.iamthelaughingsun@gmail.com', icon: '/icons/mail.svg', wide: true },
 ]
 </script>
 

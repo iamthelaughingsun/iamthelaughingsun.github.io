@@ -50,7 +50,7 @@ import { Button } from '@/components/ui/button'
       </Button>
       <Button
         as="a"
-        href="https://github.com/lowcoware"
+        href="https://github.com/iamthelaughingsun"
         target="_blank"
         rel="noopener noreferrer"
         variant="outline"
