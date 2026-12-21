@@ -1,0 +1,8 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Excluded from `git archive` (release source archives — code only,
+# no CI/agent tooling). See .github/workflows/release-archive.yml.
+.github export-ignore
+.gitattributes export-ignore
+.gitignore export-ignore
