@@ -77,7 +77,7 @@ function trapTab(e: KeyboardEvent) {
         class="flex gap-2 lg:gap-3 items-center h-10 px-4 shrink-0 rounded-full border border-white/10 bg-stone-950/90 backdrop-blur-sm absolute left-1/2 -translate-x-1/2 lg:static lg:left-auto lg:translate-x-0"
       >
         <img :src="withBase('/favicon.svg')" width="20" height="20" class="size-5" alt="">
-        <span class="text-white font-raleway text-sm font-medium whitespace-nowrap">iamthelaughingsun<span class="opacity-50">.github.io</span></span>
+        <span class="sr-only sm:not-sr-only text-white font-raleway text-sm font-medium whitespace-nowrap">iamthelaughingsun<span class="opacity-50">.github.io</span></span>
       </NuxtLink>
 
       <!-- Nav desktop pill -->

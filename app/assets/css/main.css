@@ -25,7 +25,8 @@
     --input: 0 0% 100% / 0.1;
     --ring: 0 0% 83.9%;
     --radius: 0.75rem;
-    --bg-base: oklch(0.147 0.004 49.25);
+    --bg-base: oklch(0.135 0.006 330);
+    --blood: oklch(0.61 0.246 18);
   }
 }
 
@@ -47,19 +48,41 @@
   }
 
   ::selection {
-    background-color: rgba(255, 255, 255, 0.15);
+    background-color: #aa002e;
+    color: white;
   }
 
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
+      animation: none !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
   }
+}
+
+main :is(h1, h2) .text-red-500 {
+  color: var(--blood);
+  text-shadow: 0 0 24px #fa003f55;
+}
+
+main h2::before {
+  content: '';
+  display: inline-block;
+  width: .15em;
+  height: .76em;
+  margin-right: .38em;
+  transform: skew(-17deg);
+  background: var(--blood);
+  box-shadow: .1em 0 var(--bg-base), .14em 0 var(--blood), 0 0 18px #ee003c80;
+}
+
+main :is(a, [role="tab"]):is(:hover, :focus-visible),
+main .text-card-foreground:is(:hover, :focus-within) {
+  border-color: var(--blood);
+  box-shadow: 0 0 22px #ef003022;
 }
 
 @layer utilities {
