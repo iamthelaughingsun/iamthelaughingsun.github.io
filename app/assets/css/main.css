@@ -77,12 +77,3 @@
     mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
   }
 }
-.wrap { width: min(1120px, 88%); margin-inline: auto; }
-main { font-size: clamp(.9rem, 1.2vw, 1rem); }
-main section[id] { scroll-margin-top: 5rem; border-top: 1px solid rgb(255 255 255 / .15); padding-block: clamp(2.25rem, 5vw, 4.5rem); }
-main h2 { @apply font-raleway font-bold tracking-tight; font-size: clamp(2rem, 3.5vw, 3.25rem); line-height: 1.1; }
-.split { display: grid; gap: 1.5rem; }
-@media (min-width: 900px) { .split { grid-template-columns: 30% 1fr; gap: 4%; } }
-.inline-link { color: white; text-decoration: underline; text-decoration-color: #888; text-underline-offset: .25em; }
-.inline-link:hover { text-decoration-color: #ef4444; }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }

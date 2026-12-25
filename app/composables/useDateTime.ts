@@ -11,6 +11,15 @@ export function useDateTime() {
     onUnmounted(() => clearInterval(interval))
   })
 
+  const date = computed(() =>
+    now.value.toLocaleDateString('ru-RU', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'Europe/Moscow',
+    })
+  )
+
   const time = computed(() =>
     now.value.toLocaleTimeString('ru-RU', {
       hour: '2-digit',
@@ -20,5 +29,5 @@ export function useDateTime() {
     })
   )
 
-  return { time }
+  return { date, time }
 }
