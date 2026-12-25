@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
   <section class="cover relative grid items-center overflow-hidden px-6 lg:px-24">
     <GhoulMark />
     <div class="relative flex flex-col items-start gap-7">
-      <!-- Heading -->
+      <span class="volume" aria-hidden="true">VOL. 01　/　AKI</span>
       <h1 class="relative z-10 text-white font-raleway font-bold leading-[1.02] tracking-tight animate-fade-in">
         Привет, я
         <span class="text-red-500 italic tracking-tight"> Аки</span>.
@@ -35,7 +35,7 @@ import { Button } from '@/components/ui/button'
           as="a"
           href="#projects"
           variant="outline"
-          class="flex gap-2 items-center rounded-md border border-red-500 bg-red-700 hover:bg-red-600 hover:border-red-500 text-white text-xs font-ui h-9 px-3 sm:px-5 touch-manipulation transition-colors duration-200"
+          class="flex gap-2 items-center rounded-md border border-red-500 bg-red-500 hover:bg-white hover:border-white text-black font-bold text-xs font-ui h-9 px-3 sm:px-5 touch-manipulation transition-colors duration-200"
         >
           <span aria-hidden="true" class="size-4 inline-block bg-current" :style="iconMask('/icons/arrow-down.svg')" />
           Мои работы

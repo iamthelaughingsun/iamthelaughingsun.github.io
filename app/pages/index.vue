@@ -24,7 +24,7 @@ useSeoMeta({
 useHead({
   htmlAttrs: { class: 'dark' },
   link: [{ rel: 'canonical', href: url }],
-  meta: [{ name: 'theme-color', content: '#0f0e0d' }],
+  meta: [{ name: 'theme-color', content: '#090909' }],
 })
 </script>
 

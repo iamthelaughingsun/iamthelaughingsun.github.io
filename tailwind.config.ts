@@ -23,6 +23,8 @@ export default {
       },
       colors: {
         base: 'var(--bg-base)',
+        red: { 500: 'rgb(var(--ink-red) / <alpha-value>)' },
+        stone: { 300: '#d4d4d4', 400: '#a3a3a3', 950: '#0a0a0a' },
         border: 'hsl(var(--border))',
         line: {
           DEFAULT: 'hsl(var(--border))',
@@ -41,7 +43,7 @@ export default {
           foreground: 'hsl(var(--secondary-foreground))',
         },
         destructive: {
-          DEFAULT: 'hsl(var(--destructive))',
+          DEFAULT: 'var(--blood)',
           foreground: 'hsl(var(--destructive-foreground))',
         },
         muted: {

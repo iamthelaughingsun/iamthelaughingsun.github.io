@@ -4,29 +4,29 @@
 
 @layer base {
   :root {
-    --background: 24 4% 9%;
+    --background: 0 0% 9%;
     --foreground: 0 0% 98%;
-    --card: 24 4% 11%;
+    --card: 0 0% 11%;
     --card-foreground: 0 0% 98%;
-    --popover: 24 4% 11%;
+    --popover: 0 0% 11%;
     --popover-foreground: 0 0% 98%;
     --primary: 0 0% 98%;
-    --primary-foreground: 24 4% 9%;
-    --secondary: 24 4% 14%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 24 4% 14%;
+    --muted: 0 0% 14%;
     --muted-foreground: 0 0% 63%;
-    --accent: 24 4% 14%;
+    --accent: 0 0% 14%;
     --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 100% / 0.1;
     --border-strong: 0 0% 100% / 0.15;
     --input: 0 0% 100% / 0.1;
     --ring: 0 0% 83.9%;
     --radius: 0.75rem;
-    --bg-base: oklch(0.135 0.006 330);
-    --blood: oklch(0.61 0.246 18);
+    --bg-base: #090909;
+    --ink-red: 255 48 72;
+    --blood: rgb(var(--ink-red));
   }
 }
 
@@ -48,8 +48,8 @@
   }
 
   ::selection {
-    background-color: #aa002e;
-    color: white;
+    background-color: var(--blood);
+    color: black;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -63,26 +63,103 @@
   }
 }
 
-main :is(h1, h2) .text-red-500 {
-  color: var(--blood);
-  text-shadow: 0 0 24px #fa003f55;
+/* Cover and chapter lettering */
+main { counter-reset: chapter; }
+main > section[id] {
+  counter-increment: chapter;
+  border-top: 5px double currentColor;
 }
-
-main h2::before {
-  content: '';
-  display: inline-block;
-  width: .15em;
-  height: .76em;
-  margin-right: .38em;
-  transform: skew(-17deg);
+.volume, main h2::before {
+  display: block;
+  width: fit-content;
+  padding: .35rem .85rem;
+  transform: skew(-10deg);
+  font: bold .8rem/1.2 monospace;
+  letter-spacing: .16em;
   background: var(--blood);
-  box-shadow: .1em 0 var(--bg-base), .14em 0 var(--blood), 0 0 18px #ee003c80;
+  color: black;
 }
-
+main h2::before {
+  content: 'ГЛАВА ' counter(chapter, decimal-leading-zero);
+  margin: 0 0 1rem .22rem;
+}
+main h2 {
+  font-size: clamp(1.7rem, 6vw, 4rem);
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+  font-style: italic;
+  line-height: 1;
+  -webkit-text-stroke: .02em;
+}
+main h1 { -webkit-text-stroke: .015em; }
+main h1 .text-red-500 { text-shadow: 0 0 20px rgb(var(--ink-red) / .4); }
+header :is(a, nav, button, .h-10), main :is(.rounded-md, [role="tab"]) {
+  border-radius: 0;
+  border-color: #888;
+}
+main a { box-shadow: 3px 3px white; }
 main :is(a, [role="tab"]):is(:hover, :focus-visible),
-main .text-card-foreground:is(:hover, :focus-within) {
+main [role="tab"][data-state="active"] {
+  box-shadow: 4px 4px var(--blood);
   border-color: var(--blood);
-  box-shadow: 0 0 22px #ef003022;
+}
+main .text-card-foreground, #about .overflow-hidden.border {
+  background: #090909;
+  border: 2px solid white;
+  box-shadow: 5px 5px 0 #555;
+}
+main .text-card-foreground::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 7rem;
+  height: 5rem;
+  clip-path: polygon(0 0,100% 0,100% 100%);
+  background: repeating-linear-gradient(130deg, #555 0 1px, transparent 1px 5px);
+  pointer-events: none;
+}
+main .text-card-foreground:is(:hover, :focus-within) { box-shadow: 5px 5px var(--blood); }
+#skills li.rounded-md { background: black; border-color: #555; }
+#skills li .text-red-500 { color: white; }
+#services, #about {
+  background: white;
+  color: black;
+  position: relative;
+  isolation: isolate;
+}
+:is(#services, #about)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#888 1px, transparent 1.2px) 0 0 / 5px 5px;
+  pointer-events: none;
+  clip-path: polygon(62% 0,100% 0,100% 100%,84% 100%);
+}
+:is(#services, #about) h2,
+:is(#services, #about) p.max-w-3xl { color: black; }
+:is(#services, #about) h2 span {
+  color: white;
+  background: black;
+  padding: 0 .14em;
+  box-decoration-break: clone;
+}
+#services .text-card-foreground, #about .overflow-hidden.border, #about a {
+  border-color: black;
+  background: black;
+  box-shadow: 4px 4px white, 6px 6px black;
+}
+#services .text-card-foreground:hover, #about a:is(:hover, :focus-visible) {
+  box-shadow: 5px 5px var(--blood);
+}
+@media (max-width: 1023px) {
+  :is(#services, #about)::before { clip-path: polygon(94% 0,100% 0,100% 100%,97% 100%); }
+  #about .grid > a:first-child { grid-column: span 2; }
+}
+footer::before {
+  content: '';
+  width: 8rem;
+  height: 1.75rem;
+  background: repeating-linear-gradient(90deg, white 0 2px, transparent 2px 6px, white 6px 7px, transparent 7px 9px, white 9px 13px, transparent 13px 15px);
 }
 
 @layer utilities {

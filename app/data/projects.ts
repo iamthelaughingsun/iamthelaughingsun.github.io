@@ -33,7 +33,7 @@ export const projects: Project[] = [
     domain: 'в разработке...',
     url: '#',
     years: '2025',
-    color: '#a5b4fc',
+    color: 'var(--blood)',
     logo: '',
     bg: '',
     type: ['Фронтенд', 'Бэкенд'],

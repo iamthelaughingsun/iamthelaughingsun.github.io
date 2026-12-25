@@ -31,7 +31,7 @@ function typeIcon(type: string) {
 </script>
 
 <template>
-  <section id="projects" class="relative flex flex-col px-6 lg:px-24 pt-24 lg:pt-32 pb-12 lg:pb-16 scroll-mt-24">
+  <section id="projects" class="relative flex flex-col px-6 lg:px-24 pt-12 lg:pt-16 pb-12 lg:pb-16 scroll-mt-24">
     <!-- Dot background -->
     <div
       aria-hidden="true"
@@ -220,6 +220,26 @@ function typeIcon(type: string) {
                 </span>
               </CardContent>
             </Card>
+            <svg v-if="filtered.length === 1" aria-hidden="true" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" class="w-full h-full min-h-44 border-2 border-white">
+              <defs>
+                <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+                  <path stroke="black" d="M0 0V4" stroke-width="2" />
+                </pattern>
+                <clipPath id="lid"><path d="M90 105Q320 95 566 173Q183 308 90 105" /></clipPath>
+              </defs>
+              <path fill="white" d="M0 0H640V300H0Z" />
+              <path fill="url(#hatch)" d="M0 0H640V190L163 238 0 290Z" />
+              <path d="M0 15L162 86 91 45Q262 118 628 159L541 162 617 180 527 185Q225 322 91 135L20 84 89 109Z" />
+              <g clip-path="url(#lid)">
+                <circle cx="299" cy="125" r="92" fill="var(--blood)" />
+                <circle cx="299" cy="125" r="84" fill="none" stroke="black" stroke-width="5" />
+                <circle cx="299" cy="125" r="57" />
+                <circle cx="299" cy="125" r="33" fill="none" stroke="var(--blood)" stroke-width="4" />
+                <path fill="white" d="M241 137l47-13-7 11-49 14ZM312 153l12-4-4 9-10 2Z" />
+              </g>
+              <path d="M0 0H220L115 54 164 12 0 82ZM270 0L175 92 212 19 188 42 204 0ZM414 0L344 111 370 34 321 74 352 0ZM640 0V260L574 300 613 218 563 258 635 85 514 171 556 87 470 132 581 0ZM0 138L131 300H0ZM106 273Q392 267 565 196Q371 281 106 273M8 106L125 153 38 126Z" />
+              <path fill="var(--blood)" d="M436 211L451 206 422 298 428 242 412 266Z" />
+            </svg>
           </div>
 
           <!-- Empty state -->

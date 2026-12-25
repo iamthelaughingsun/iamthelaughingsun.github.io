@@ -24,7 +24,7 @@ const count = ref(1000)
         <path d="M65 297l90-64-58 52zm428 31 130-37-107 44zm-81-217 48-86-27 69zM132 441l-53 34 31-31z" />
       </g>
       <g transform="translate(119 66) scale(.71) rotate(-10 256 256)">
-        <path fill="#080709" d="M46 281 146 129 385 124 466 281 321 435 170 424Z" />
+        <path fill="#090909" d="M46 281 146 129 385 124 466 281 321 435 170 424Z" />
         <image :href="withBase('/favicon.svg')" width="512" height="512" class="bone" />
         <g class="eye">
           <circle cx="348" cy="306" r="29" />
@@ -44,6 +44,8 @@ const count = ref(1000)
 
 <style scoped>
 .mark {
+  position: relative;
+  isolation: isolate;
   color: var(--blood);
   width: min(74vw, 22rem);
   margin-bottom: 2rem;
@@ -53,13 +55,21 @@ const count = ref(1000)
 @media (min-width: 1024px) {
   .mark { width: 100%; margin: 0; }
 }
+.mark::before {
+  content: '';
+  position: absolute;
+  inset: -2% -8% 2%;
+  z-index: -1;
+  background: url('/impact.svg') center / 100% 100% no-repeat;
+  clip-path: polygon(14% 6%, 100% 0, 93% 92%, 0 100%);
+}
 svg { overflow: visible; width: 100%; }
-span { color: white; position: relative; }
+span { color: white; background: black; padding: .55em 1em; position: relative; border: 2px solid white; }
 b { color: var(--blood); }
-.bone { filter: brightness(4) grayscale(1) drop-shadow(8px 10px 0 #09070a); }
-.eye { filter: drop-shadow(0 0 12px red) drop-shadow(0 0 22px crimson); }
+.bone { filter: brightness(6) grayscale(1) drop-shadow(8px 10px 0 #090909); }
+.eye { filter: drop-shadow(0 0 12px var(--blood)) drop-shadow(0 0 22px var(--blood)); }
 .wing, .eye { transform-box: fill-box; transform-origin: center; }
-.mark:is(:hover, :focus-visible) .wing { filter: drop-shadow(0 0 12px #ed003e88); }
+.mark:is(:hover, :focus-visible) .wing { filter: drop-shadow(0 0 12px var(--blood)); }
 @media (prefers-reduced-motion: no-preference) {
   .wing { animation: unfurl 7s ease-in-out infinite alternate; }
   .eye { animation: pulse-eye 2.8s ease-in-out infinite alternate; }
