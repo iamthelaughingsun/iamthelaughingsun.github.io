@@ -6,18 +6,18 @@ defineProps<{ group: SkillGroup }>()
 </script>
 
 <template>
-  <Card class="relative overflow-hidden rounded-md border border-white/10 bg-stone-950/60">
+  <Card class="relative overflow-hidden rounded-md border border-red-500/10 bg-black">
     <GlowBlob />
     <CardContent class="relative z-10 p-7 flex flex-col gap-5">
       <span aria-hidden="true" class="size-5 inline-block bg-red-500" :style="iconMask(group.icon)" />
 
-      <h3 class="font-raleway font-bold text-white text-3xl lg:text-4xl leading-tight">
+      <h3 class="font-raleway font-bold text-red-500 text-3xl lg:text-4xl leading-tight">
         <span class="italic tracking-tight" :class="group.colorClass">{{ group.label }}</span>
         <br>
         <span>{{ group.labelItalic }}</span>
       </h3>
 
-      <p class="font-ui text-white/60 text-xs leading-relaxed text-pretty">{{ group.desc }}</p>
+      <p class="font-ui text-red-500 text-xs leading-relaxed text-pretty">{{ group.desc }}</p>
 
       <ul class="flex flex-wrap gap-2.5 mt-1">
         <li

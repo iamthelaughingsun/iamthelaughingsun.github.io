@@ -9,8 +9,8 @@ const toggleButton = ref<HTMLButtonElement | null>(null)
 const bodyLocked = useScrollLock(() => (import.meta.client ? document.body : null))
 
 const navLinkClass
-  = 'inline-flex items-center gap-2 whitespace-nowrap h-8 px-3 xl:px-4 rounded-full text-white/70 text-[13px] font-ui '
-    + 'touch-manipulation transition-colors hover:text-white hover:bg-white/[0.06] '
+  = 'inline-flex items-center gap-2 whitespace-nowrap h-8 px-3 xl:px-4 rounded-full text-red-500 text-[13px] font-ui '
+    + 'touch-manipulation transition-colors hover:text-red-500 hover:bg-red-500/[0.06] '
     + 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring '
     + 'focus-visible:ring-offset-2 focus-visible:ring-offset-base'
 
@@ -60,7 +60,7 @@ function trapTab(e: KeyboardEvent) {
         :aria-expanded="mobileMenuOpen"
         aria-controls="mobile-menu"
         :aria-label="mobileMenuOpen ? 'Закрыть меню' : 'Открыть меню'"
-        class="lg:hidden flex gap-2 items-center h-10 px-3 rounded-full border border-white/10 bg-stone-950/90 backdrop-blur-sm text-stone-300 hover:text-white text-xs font-ui touch-manipulation transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-base"
+        class="lg:hidden flex gap-2 items-center h-10 px-3 rounded-full border border-red-500/10 bg-black backdrop-blur-sm text-red-500 hover:text-red-500 text-xs font-ui touch-manipulation transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-base"
         @click="mobileMenuOpen ? closeMenu() : (mobileMenuOpen = true)"
       >
         <span
@@ -74,14 +74,14 @@ function trapTab(e: KeyboardEvent) {
       <!-- Logo pill -->
       <NuxtLink
         to="/"
-        class="flex gap-2 lg:gap-3 items-center h-10 px-4 shrink-0 rounded-full border border-white/10 bg-stone-950/90 backdrop-blur-sm absolute left-1/2 -translate-x-1/2 lg:static lg:left-auto lg:translate-x-0"
+        class="flex gap-2 lg:gap-3 items-center h-10 px-4 shrink-0 rounded-full border border-red-500/10 bg-black backdrop-blur-sm absolute left-1/2 -translate-x-1/2 lg:static lg:left-auto lg:translate-x-0"
       >
         <img :src="withBase('/favicon.svg')" width="20" height="20" class="size-5" alt="">
-        <span class="sr-only sm:not-sr-only text-white font-raleway text-sm font-medium whitespace-nowrap">iamthelaughingsun<span class="opacity-50">.github.io</span></span>
+        <span class="sr-only sm:not-sr-only text-red-500 font-raleway text-sm font-medium whitespace-nowrap">iamthelaughingsun<span class="opacity-50">.github.io</span></span>
       </NuxtLink>
 
       <!-- Nav desktop pill -->
-      <nav class="hidden lg:flex items-center gap-0.5 p-1 rounded-full border border-white/10 bg-stone-950/90 backdrop-blur-sm shrink-0">
+      <nav class="hidden lg:flex items-center gap-0.5 p-1 rounded-full border border-red-500/10 bg-black backdrop-blur-sm shrink-0">
         <a
           v-for="item in navItems"
           :key="item.id"
@@ -96,8 +96,8 @@ function trapTab(e: KeyboardEvent) {
       <!-- Right controls -->
       <div class="flex items-center gap-3 ml-auto">
         <HeaderClock class="hidden xl:flex" />
-        <div class="flex gap-2 items-center h-10 px-4 rounded-full border border-white/10 bg-stone-950/90 backdrop-blur-sm text-stone-300 text-[11px] font-ui whitespace-nowrap">
-          <span aria-hidden="true" class="size-4 inline-block bg-stone-300 opacity-50" :style="iconMask('/icons/globe.svg')" />
+        <div class="flex gap-2 items-center h-10 px-4 rounded-full border border-red-500/10 bg-black backdrop-blur-sm text-red-500 text-[11px] font-ui whitespace-nowrap">
+          <span aria-hidden="true" class="size-4 inline-block bg-red-500 opacity-50" :style="iconMask('/icons/globe.svg')" />
           <span>RU</span>
         </div>
       </div>
@@ -119,7 +119,7 @@ function trapTab(e: KeyboardEvent) {
           v-for="item in navItems"
           :key="item.id"
           :href="`#${item.id}`"
-          class="inline-flex items-center gap-3 w-full max-w-xs h-12 px-6 rounded-full border border-white/10 bg-white/[0.02] text-white/70 hover:text-white hover:bg-white/[0.06] text-sm font-ui touch-manipulation transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-base"
+          class="inline-flex items-center gap-3 w-full max-w-xs h-12 px-6 rounded-full border border-red-500/10 bg-red-500/[0.02] text-red-500 hover:text-red-500 hover:bg-red-500/[0.06] text-sm font-ui touch-manipulation transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-base"
           @click="closeMenu"
         >
           <span aria-hidden="true" class="size-4 shrink-0 inline-block bg-current opacity-70" :style="iconMask(item.icon)" />

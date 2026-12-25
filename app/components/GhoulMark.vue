@@ -24,18 +24,18 @@ const count = ref(1000)
         <path d="M65 297l90-64-58 52zm428 31 130-37-107 44zm-81-217 48-86-27 69zM132 441l-53 34 31-31z" />
       </g>
       <g transform="translate(119 66) scale(.71) rotate(-10 256 256)">
-        <path fill="#090909" d="M46 281 146 129 385 124 466 281 321 435 170 424Z" />
+        <path fill="black" d="M46 281 146 129 385 124 466 281 321 435 170 424Z" />
         <image :href="withBase('/favicon.svg')" width="512" height="512" class="bone" />
         <g class="eye">
           <circle cx="348" cy="306" r="29" />
           <circle cx="348" cy="306" r="20" fill="black" />
           <path d="M120 306 348 301 687 303 348 310Z" />
-          <circle cx="348" cy="306" r="10" fill="white" />
+          <circle cx="348" cy="306" r="10" fill="var(--blood)" />
         </g>
       </g>
       <g :key="count" class="cut">
         <path d="M-20 174 416 161 325 169 362 170ZM236 388 622 363 442 382 488 381Z" />
-        <path fill="white" d="M56 185 265 173 182 181ZM373 390 514 379 419 389Z" />
+        <path fill="var(--blood)" d="M56 185 265 173 182 181ZM373 390 514 379 419 389Z" />
       </g>
     </svg>
     <span aria-live="polite"><b>ZXC</b> / {{ count }} − 7</span>
@@ -64,9 +64,9 @@ const count = ref(1000)
   clip-path: polygon(14% 6%, 100% 0, 93% 92%, 0 100%);
 }
 svg { overflow: visible; width: 100%; }
-span { color: white; background: black; padding: .55em 1em; position: relative; border: 2px solid white; }
+span { color: var(--blood); background: black; padding: .55em 1em; position: relative; border: 2px solid var(--blood); border-radius: .6rem; }
 b { color: var(--blood); }
-.bone { filter: brightness(6) grayscale(1) drop-shadow(8px 10px 0 #090909); }
+.bone { filter: drop-shadow(8px 10px 0 black); }
 .eye { filter: drop-shadow(0 0 12px var(--blood)) drop-shadow(0 0 22px var(--blood)); }
 .wing, .eye { transform-box: fill-box; transform-origin: center; }
 .mark:is(:hover, :focus-visible) .wing { filter: drop-shadow(0 0 12px var(--blood)); }

@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
     <GhoulMark />
     <div class="relative flex flex-col items-start gap-7">
       <span class="volume" aria-hidden="true">VOL. 01　/　AKI</span>
-      <h1 class="relative z-10 text-white font-raleway font-bold leading-[1.02] tracking-tight animate-fade-in">
+      <h1 class="relative z-10 text-red-500 font-raleway font-bold leading-[1.02] tracking-tight animate-fade-in">
         Привет, я
         <span class="text-red-500 italic tracking-tight"> Аки</span>.
         <br>
@@ -18,14 +18,14 @@ import { Button } from '@/components/ui/button'
       </h1>
 
       <!-- Description -->
-      <p class="relative z-10 text-[13px] lg:text-[15px] font-ui text-white/80 max-w-md lg:max-w-xl leading-relaxed text-pretty animate-fade-in [animation-delay:100ms]">
+      <p class="relative z-10 text-[13px] lg:text-[15px] font-ui text-red-500 max-w-md lg:max-w-xl leading-relaxed text-pretty animate-fade-in [animation-delay:100ms]">
         Я Full-stack и Mobile разработчик из Москвы. На фронте работаю с
-        <span class="text-white">Vue</span>, <span class="text-white">Nuxt</span>,
-        <span class="text-white">React</span> и <span class="text-white">Next.js</span>.
-        На бэке пишу на <span class="text-white">Python</span> (FastAPI/Django) и
-        <span class="text-white">Go</span>. В мобайле использую
-        <span class="text-white">Flutter</span> и нативные
-        <span class="text-white">Swift</span>/<span class="text-white">Kotlin</span>.
+        <span class="text-red-500">Vue</span>, <span class="text-red-500">Nuxt</span>,
+        <span class="text-red-500">React</span> и <span class="text-red-500">Next.js</span>.
+        На бэке пишу на <span class="text-red-500">Python</span> (FastAPI/Django) и
+        <span class="text-red-500">Go</span>. В мобайле использую
+        <span class="text-red-500">Flutter</span> и нативные
+        <span class="text-red-500">Swift</span>/<span class="text-red-500">Kotlin</span>.
         Также работаю как Project Manager.
       </p>
 
@@ -35,7 +35,7 @@ import { Button } from '@/components/ui/button'
           as="a"
           href="#projects"
           variant="outline"
-          class="flex gap-2 items-center rounded-md border border-red-500 bg-red-500 hover:bg-white hover:border-white text-black font-bold text-xs font-ui h-9 px-3 sm:px-5 touch-manipulation transition-colors duration-200"
+          class="flex gap-2 items-center rounded-md border border-red-500 bg-red-500 hover:underline text-black font-bold text-xs font-ui h-9 px-3 sm:px-5 touch-manipulation transition-colors duration-200"
         >
           <span aria-hidden="true" class="size-4 inline-block bg-current" :style="iconMask('/icons/arrow-down.svg')" />
           Мои работы
@@ -46,7 +46,7 @@ import { Button } from '@/components/ui/button'
           target="_blank"
           rel="noopener noreferrer"
           variant="outline"
-          class="flex gap-2 items-center rounded-md border-white/20 bg-transparent hover:bg-white/5 hover:border-white text-white text-xs font-ui h-9 px-3 sm:px-5 touch-manipulation transition-colors duration-200"
+          class="flex gap-2 items-center rounded-md border-red-500/20 bg-transparent hover:bg-red-500/5 hover:border-red-500 text-red-500 text-xs font-ui h-9 px-3 sm:px-5 touch-manipulation transition-colors duration-200"
         >
           <span aria-hidden="true" class="size-4 inline-block bg-current" :style="iconMask('/icons/github.svg')" />
           GitHub
@@ -57,7 +57,7 @@ import { Button } from '@/components/ui/button'
           target="_blank"
           rel="noopener noreferrer"
           variant="outline"
-          class="flex gap-2 items-center rounded-md border-white/20 bg-transparent hover:bg-white/5 hover:border-white text-white text-xs font-ui h-9 px-3 sm:px-5 touch-manipulation transition-colors duration-200"
+          class="flex gap-2 items-center rounded-md border-red-500/20 bg-transparent hover:bg-red-500/5 hover:border-red-500 text-red-500 text-xs font-ui h-9 px-3 sm:px-5 touch-manipulation transition-colors duration-200"
         >
           <span aria-hidden="true" class="size-4 inline-block bg-current" :style="iconMask('/icons/telegram.svg')" />
           Связаться со мной

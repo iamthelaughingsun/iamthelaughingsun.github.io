@@ -36,18 +36,18 @@ function typeIcon(type: string) {
     <div
       aria-hidden="true"
       class="absolute inset-0 z-0 mask-y-from-80"
-      style="background-image: radial-gradient(#171717 1.5px, transparent 1.5px); background-size: 16px 16px;"
+      style="background-image: radial-gradient(rgb(var(--ink-red) / .16) 1.5px, transparent 1.5px); background-size: 16px 16px;"
     />
 
     <div class="relative z-10 flex flex-col gap-10 lg:gap-14">
       <!-- Section heading -->
       <div class="flex flex-col gap-6 lg:gap-10">
         <div class="flex flex-col gap-3">
-          <h2 class="text-white font-raleway font-bold text-[42px] lg:text-6xl leading-tight text-balance">
+          <h2 class="text-red-500 font-raleway font-bold text-[42px] lg:text-6xl leading-tight text-balance">
             Мои <span class="text-red-500 italic tracking-tight">проекты</span>.
           </h2>
         </div>
-        <p class="text-[13px] lg:text-[14px] font-ui text-white/80 max-w-3xl text-pretty">
+        <p class="text-[13px] lg:text-[14px] font-ui text-red-500 max-w-3xl text-pretty">
           Здесь будут мои работы: веб-приложения, мобайл и другие проекты.
           Пишу на Vue, React, Python, Go и Flutter. Проекты скоро появятся — следи за обновлениями.
         </p>
@@ -60,11 +60,11 @@ function typeIcon(type: string) {
             v-for="cat in categories"
             :key="cat.id"
             :value="cat.id"
-            class="group px-3.5 py-2 border rounded-md text-[12px] font-ui touch-manipulation transition-colors duration-200 data-[state=active]:border-red-500/60 data-[state=active]:bg-red-500/[0.06] data-[state=active]:text-white data-[state=inactive]:border-white/15 data-[state=inactive]:text-white/55 data-[state=inactive]:hover:border-white/30 data-[state=inactive]:hover:text-white/80 bg-transparent"
+            class="group px-3.5 py-2 border rounded-md text-[12px] font-ui touch-manipulation transition-colors duration-200 data-[state=active]:border-red-500/60 data-[state=active]:bg-red-500/[0.06] data-[state=active]:text-red-500 data-[state=inactive]:border-red-500/15 data-[state=inactive]:text-red-500 data-[state=inactive]:hover:border-red-500/30 data-[state=inactive]:hover:text-red-500 bg-transparent"
           >
             <span
               aria-hidden="true"
-              class="size-4 inline-block bg-white/55 group-data-[state=active]:bg-white group-hover:bg-white/80 transition-colors"
+              class="size-4 inline-block bg-red-500/55 group-data-[state=active]:bg-red-500 group-hover:bg-red-500/80 transition-colors"
               :style="iconMask(cat.icon)"
             />
             {{ cat.label }}
@@ -81,7 +81,7 @@ function typeIcon(type: string) {
             <Card
               v-for="project in filtered"
               :key="project.id"
-              class="group relative overflow-hidden rounded-md border-2 border-white/10 bg-stone-950 hover:border-white/20 transition-colors duration-300"
+              class="group relative overflow-hidden rounded-md border-2 border-red-500/10 bg-black hover:border-red-500/20 transition-colors duration-300"
             >
               <!-- Background image -->
               <img
@@ -110,16 +110,16 @@ function typeIcon(type: string) {
                           decoding="async"
                           class="h-6 w-auto rounded-full"
                         >
-                        <div v-else class="size-6 rounded-full flex items-center justify-center" :style="{ backgroundColor: `color-mix(in oklab, ${project.color} 20%, transparent)` }">
+                        <div v-else class="size-6 rounded-full flex items-center justify-center" :style="{ backgroundColor: `color-mix(in srgb, ${project.color} 20%, transparent)` }">
                           <span aria-hidden="true" class="size-3.5 inline-block" :style="{ backgroundColor: project.color, ...iconMask('/icons/code.svg') }" />
                         </div>
                         <GlowBlob />
                       </div>
-                      <span class="font-raleway font-semibold text-white text-xl truncate">{{ project.name }}</span>
+                      <span class="font-raleway font-semibold text-red-500 text-xl truncate">{{ project.name }}</span>
                       <Badge
                         class="rounded-md px-2.5 py-0.5 text-[11px] font-ui font-bold border-0 shrink-0"
                         :style="{
-                          backgroundColor: `color-mix(in oklab, ${project.color} 8%, transparent)`,
+                          backgroundColor: `color-mix(in srgb, ${project.color} 8%, transparent)`,
                           color: project.color,
                         }"
                       >
@@ -127,11 +127,11 @@ function typeIcon(type: string) {
                       </Badge>
                     </div>
                     <!-- Domain -->
-                    <p class="font-ui font-bold text-white/70 text-sm">
+                    <p class="font-ui font-bold text-red-500 text-sm">
                       <template v-if="project.domain.includes('.')">
-                        {{ project.domain.split('.')[0] }}<span class="text-white/55 text-xs font-medium">.{{ project.domain.split('.').slice(1).join('.') }}</span>
+                        {{ project.domain.split('.')[0] }}<span class="text-red-500 text-xs font-medium">.{{ project.domain.split('.').slice(1).join('.') }}</span>
                       </template>
-                      <span v-else class="text-white/55 text-xs font-medium italic">{{ project.domain }}</span>
+                      <span v-else class="text-red-500 text-xs font-medium italic">{{ project.domain }}</span>
                     </p>
                   </div>
 
@@ -143,14 +143,14 @@ function typeIcon(type: string) {
                     target="_blank"
                     rel="noopener noreferrer"
                     variant="outline"
-                    class="hidden lg:flex gap-2 items-center shrink-0 rounded-md border-white/20 bg-transparent hover:bg-white/5 hover:border-white text-white text-xs font-ui h-9 px-4 touch-manipulation transition-colors duration-200"
+                    class="hidden lg:flex gap-2 items-center shrink-0 rounded-md border-red-500/20 bg-transparent hover:bg-red-500/5 hover:border-red-500 text-red-500 text-xs font-ui h-9 px-4 touch-manipulation transition-colors duration-200"
                   >
                     <span aria-hidden="true" class="size-3.5 inline-block bg-current" :style="iconMask('/icons/arrow-right.svg')" />
                     Посмотреть
                   </Button>
                   <span
                     v-else
-                    class="hidden lg:flex items-center shrink-0 rounded-md border border-white/10 text-white/55 text-xs font-ui h-9 px-4"
+                    class="hidden lg:flex items-center shrink-0 rounded-md border border-red-500/10 text-red-500 text-xs font-ui h-9 px-4"
                   >
                     Скоро
                   </span>
@@ -163,11 +163,11 @@ function typeIcon(type: string) {
                     :key="type"
                     class="flex items-center gap-2"
                   >
-                    <span v-if="i > 0" aria-hidden="true" class="text-white/55 text-xs">•</span>
+                    <span v-if="i > 0" aria-hidden="true" class="text-red-500 text-xs">•</span>
                     <div class="flex gap-2 items-center">
                       <div
                         class="flex p-1.5 rounded-md"
-                        :style="{ backgroundColor: `color-mix(in oklab, ${project.color} 12%, transparent)` }"
+                        :style="{ backgroundColor: `color-mix(in srgb, ${project.color} 12%, transparent)` }"
                       >
                         <span
                           aria-hidden="true"
@@ -175,13 +175,13 @@ function typeIcon(type: string) {
                           :style="{ backgroundColor: project.color, ...iconMask(typeIcon(type)) }"
                         />
                       </div>
-                      <span class="font-ui text-white text-[12px] font-semibold">{{ type }}</span>
+                      <span class="font-ui text-red-500 text-[12px] font-semibold">{{ type }}</span>
                     </div>
                   </div>
                 </div>
 
                 <!-- Description -->
-                <p class="font-ui text-white/60 text-[11px] mt-3 max-w-xl text-pretty">{{ project.desc }}</p>
+                <p class="font-ui text-red-500 text-[11px] mt-3 max-w-xl text-pretty">{{ project.desc }}</p>
 
                 <!-- Tech stack -->
                 <div class="flex flex-wrap gap-4 items-center mt-3">
@@ -190,11 +190,11 @@ function typeIcon(type: string) {
                     :key="tech"
                     class="flex gap-2 items-center"
                   >
-                    <span class="font-ui text-white/90 text-[12px]">{{ tech }}</span>
+                    <span class="font-ui text-red-500 text-[12px]">{{ tech }}</span>
                     <span
                       v-if="i < project.tech.length - 1"
                       aria-hidden="true"
-                      class="hidden lg:inline text-white/55 text-[10px]"
+                      class="hidden lg:inline text-red-500 text-[10px]"
                     >•</span>
                   </span>
                 </div>
@@ -207,27 +207,27 @@ function typeIcon(type: string) {
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="outline"
-                  class="lg:hidden flex gap-2 items-center rounded-md border-white/20 bg-transparent hover:bg-white/5 hover:border-white text-white text-xs font-ui h-9 px-4 mt-4 w-fit touch-manipulation transition-colors duration-200"
+                  class="lg:hidden flex gap-2 items-center rounded-md border-red-500/20 bg-transparent hover:bg-red-500/5 hover:border-red-500 text-red-500 text-xs font-ui h-9 px-4 mt-4 w-fit touch-manipulation transition-colors duration-200"
                 >
                   <span aria-hidden="true" class="size-3.5 inline-block bg-current" :style="iconMask('/icons/arrow-right.svg')" />
                   Посмотреть
                 </Button>
                 <span
                   v-else
-                  class="lg:hidden flex items-center rounded-md border border-white/10 text-white/55 text-xs font-ui h-9 px-4 mt-4 w-fit"
+                  class="lg:hidden flex items-center rounded-md border border-red-500/10 text-red-500 text-xs font-ui h-9 px-4 mt-4 w-fit"
                 >
                   Скоро
                 </span>
               </CardContent>
             </Card>
-            <svg v-if="filtered.length === 1" aria-hidden="true" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" class="w-full h-full min-h-44 border-2 border-white">
+            <svg v-if="filtered.length === 1" aria-hidden="true" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" class="w-full h-full min-h-44 rounded-2xl border-2 border-red-500">
               <defs>
                 <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
                   <path stroke="black" d="M0 0V4" stroke-width="2" />
                 </pattern>
                 <clipPath id="lid"><path d="M90 105Q320 95 566 173Q183 308 90 105" /></clipPath>
               </defs>
-              <path fill="white" d="M0 0H640V300H0Z" />
+              <path fill="var(--blood)" d="M0 0H640V300H0Z" />
               <path fill="url(#hatch)" d="M0 0H640V190L163 238 0 290Z" />
               <path d="M0 15L162 86 91 45Q262 118 628 159L541 162 617 180 527 185Q225 322 91 135L20 84 89 109Z" />
               <g clip-path="url(#lid)">
@@ -235,7 +235,7 @@ function typeIcon(type: string) {
                 <circle cx="299" cy="125" r="84" fill="none" stroke="black" stroke-width="5" />
                 <circle cx="299" cy="125" r="57" />
                 <circle cx="299" cy="125" r="33" fill="none" stroke="var(--blood)" stroke-width="4" />
-                <path fill="white" d="M241 137l47-13-7 11-49 14ZM312 153l12-4-4 9-10 2Z" />
+                <path fill="var(--blood)" d="M241 137l47-13-7 11-49 14ZM312 153l12-4-4 9-10 2Z" />
               </g>
               <path d="M0 0H220L115 54 164 12 0 82ZM270 0L175 92 212 19 188 42 204 0ZM414 0L344 111 370 34 321 74 352 0ZM640 0V260L574 300 613 218 563 258 635 85 514 171 556 87 470 132 581 0ZM0 138L131 300H0ZM106 273Q392 267 565 196Q371 281 106 273M8 106L125 153 38 126Z" />
               <path fill="var(--blood)" d="M436 211L451 206 422 298 428 242 412 266Z" />
@@ -243,7 +243,7 @@ function typeIcon(type: string) {
           </div>
 
           <!-- Empty state -->
-          <div v-else class="flex flex-col items-center gap-4 py-20 text-white/55">
+          <div v-else class="flex flex-col items-center gap-4 py-20 text-red-500">
             <span aria-hidden="true" class="size-10 inline-block bg-current" :style="iconMask('/icons/box.svg')" />
             <p class="font-ui text-sm">Нет проектов в этой категории</p>
           </div>

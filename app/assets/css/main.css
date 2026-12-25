@@ -4,27 +4,27 @@
 
 @layer base {
   :root {
-    --background: 0 0% 9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 11%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 11%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14%;
-    --muted-foreground: 0 0% 63%;
-    --accent: 0 0% 14%;
-    --accent-foreground: 0 0% 98%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 100% / 0.1;
-    --border-strong: 0 0% 100% / 0.15;
-    --input: 0 0% 100% / 0.1;
-    --ring: 0 0% 83.9%;
+    --background: 0 0 0;
+    --foreground: var(--ink-red);
+    --card: 0 0 0;
+    --card-foreground: var(--ink-red);
+    --popover: 0 0 0;
+    --popover-foreground: var(--ink-red);
+    --primary: var(--ink-red);
+    --primary-foreground: 0 0 0;
+    --secondary: 0 0 0;
+    --secondary-foreground: var(--ink-red);
+    --muted: 0 0 0;
+    --muted-foreground: var(--ink-red);
+    --accent: 0 0 0;
+    --accent-foreground: var(--ink-red);
+    --destructive-foreground: var(--ink-red);
+    --border: var(--ink-red) / 0.1;
+    --border-strong: var(--ink-red) / 0.15;
+    --input: var(--ink-red) / 0.1;
+    --ring: var(--ink-red);
     --radius: 0.75rem;
-    --bg-base: #090909;
+    --bg-base: black;
     --ink-red: 255 48 72;
     --blood: rgb(var(--ink-red));
   }
@@ -94,19 +94,19 @@ main h2 {
 main h1 { -webkit-text-stroke: .015em; }
 main h1 .text-red-500 { text-shadow: 0 0 20px rgb(var(--ink-red) / .4); }
 header :is(a, nav, button, .h-10), main :is(.rounded-md, [role="tab"]) {
-  border-radius: 0;
-  border-color: #888;
+
+  border-color: var(--blood);
 }
-main a { box-shadow: 3px 3px white; }
+main a { box-shadow: 3px 3px var(--blood); }
 main :is(a, [role="tab"]):is(:hover, :focus-visible),
 main [role="tab"][data-state="active"] {
   box-shadow: 4px 4px var(--blood);
   border-color: var(--blood);
 }
 main .text-card-foreground, #about .overflow-hidden.border {
-  background: #090909;
-  border: 2px solid white;
-  box-shadow: 5px 5px 0 #555;
+  background: black;
+  border: 2px solid var(--blood);
+  box-shadow: 3px 3px 0 var(--blood);
 }
 main .text-card-foreground::after {
   content: '';
@@ -115,42 +115,32 @@ main .text-card-foreground::after {
   width: 7rem;
   height: 5rem;
   clip-path: polygon(0 0,100% 0,100% 100%);
-  background: repeating-linear-gradient(130deg, #555 0 1px, transparent 1px 5px);
+  background: repeating-linear-gradient(130deg, var(--blood) 0 1px, transparent 1px 5px);
   pointer-events: none;
 }
 main .text-card-foreground:is(:hover, :focus-within) { box-shadow: 5px 5px var(--blood); }
-#skills li.rounded-md { background: black; border-color: #555; }
-#skills li .text-red-500 { color: white; }
-#services, #about {
-  background: white;
-  color: black;
-  position: relative;
-  isolation: isolate;
-}
+#skills li.rounded-md { background: black; border-color: var(--blood); }
+#services, #about { isolation: isolate; }
 :is(#services, #about)::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(#888 1px, transparent 1.2px) 0 0 / 5px 5px;
+  background: radial-gradient(var(--blood) 1px, transparent 1.2px) 0 0 / 6px 6px;
   pointer-events: none;
-  clip-path: polygon(62% 0,100% 0,100% 100%,84% 100%);
+  clip-path: polygon(76% 0,100% 0,100% 100%,92% 100%);
 }
-:is(#services, #about) h2,
-:is(#services, #about) p.max-w-3xl { color: black; }
-:is(#services, #about) h2 span {
-  color: white;
-  background: black;
-  padding: 0 .14em;
-  box-decoration-break: clone;
+main .text-card-foreground, #about .overflow-hidden.border { border-radius: 1.25rem; }
+.volume, main h2::before, main h2 span { border-radius: .45rem; }
+main h2 span.text-red-500, main a[href="#projects"], #projects [role="tab"][data-state="active"] {
+  color: black;
+  background: var(--blood);
 }
-#services .text-card-foreground, #about .overflow-hidden.border, #about a {
-  border-color: black;
-  background: black;
-  box-shadow: 4px 4px white, 6px 6px black;
-}
-#services .text-card-foreground:hover, #about a:is(:hover, :focus-visible) {
-  box-shadow: 5px 5px var(--blood);
-}
+main h2 span { padding: 0 .1em; box-decoration-break: clone; }
+#projects [role="tab"][data-state="active"] span { background: black; }
+main a[href="#projects"], main [role="tab"][data-state="active"] { box-shadow: none; }
+#about a { background: black; }
+html { scrollbar-color: var(--blood) black; }
+:focus-visible { outline-color: var(--blood); }
 @media (max-width: 1023px) {
   :is(#services, #about)::before { clip-path: polygon(94% 0,100% 0,100% 100%,97% 100%); }
   #about .grid > a:first-child { grid-column: span 2; }
@@ -159,7 +149,7 @@ footer::before {
   content: '';
   width: 8rem;
   height: 1.75rem;
-  background: repeating-linear-gradient(90deg, white 0 2px, transparent 2px 6px, white 6px 7px, transparent 7px 9px, white 9px 13px, transparent 13px 15px);
+  background: repeating-linear-gradient(90deg, var(--blood) 0 2px, transparent 2px 6px, var(--blood) 6px 7px, transparent 7px 9px, var(--blood) 9px 13px, transparent 13px 15px);
 }
 
 @layer utilities {

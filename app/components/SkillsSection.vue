@@ -9,11 +9,11 @@ import { skillGroups, alsoSkills } from '@/data/skills'
       <!-- Section heading -->
       <div class="flex flex-col gap-6 lg:gap-10">
         <div class="flex flex-col gap-3">
-          <h2 class="text-white font-raleway font-bold text-[42px] lg:text-6xl leading-tight text-balance">
+          <h2 class="text-red-500 font-raleway font-bold text-[42px] lg:text-6xl leading-tight text-balance">
             Мои <span class="text-red-500 italic tracking-tight">навыки</span>.
           </h2>
         </div>
-        <p class="text-[13px] lg:text-[14px] font-ui text-white/80 max-w-3xl text-pretty">
+        <p class="text-[13px] lg:text-[14px] font-ui text-red-500 max-w-3xl text-pretty">
           Работаю с современным стеком на вебе и мобайле. Фронтенд на Vue/Nuxt и React/Next.js,
           бэкенд на Python и Go, мобайл — Flutter и нативные Swift/Kotlin.
           Сам довожу продукты до прода — Docker, CI/CD, мониторинг — и встраиваю LLM в интерфейсы и бэкенд.
@@ -33,18 +33,18 @@ import { skillGroups, alsoSkills } from '@/data/skills'
         <!-- Mobile card: wide -->
         <Card
           v-if="skillGroups[2]"
-          class="relative overflow-hidden rounded-md border border-white/10 bg-stone-950/60"
+          class="relative overflow-hidden rounded-md border border-red-500/10 bg-black"
         >
           <GlowBlob />
           <CardContent class="relative z-10 p-7 flex flex-col lg:flex-row gap-6 lg:gap-16">
             <div class="flex flex-col gap-3 lg:min-w-64">
               <span aria-hidden="true" class="size-5 inline-block bg-red-500" :style="iconMask(skillGroups[2].icon)" />
-              <h3 class="font-raleway font-bold text-white text-3xl lg:text-4xl leading-tight">
+              <h3 class="font-raleway font-bold text-red-500 text-3xl lg:text-4xl leading-tight">
                 <span class="italic tracking-tight" :class="skillGroups[2].colorClass">{{ skillGroups[2].label }}</span>
                 <br>
                 <span>{{ skillGroups[2].labelItalic }}</span>
               </h3>
-              <p class="font-ui text-white/60 text-xs leading-relaxed max-w-xs text-pretty">{{ skillGroups[2].desc }}</p>
+              <p class="font-ui text-red-500 text-xs leading-relaxed max-w-xs text-pretty">{{ skillGroups[2].desc }}</p>
             </div>
 
             <ul class="flex flex-wrap gap-2.5 content-start">
@@ -71,13 +71,13 @@ import { skillGroups, alsoSkills } from '@/data/skills'
 
         <!-- Secondary stack -->
         <div class="flex flex-wrap items-center gap-x-3 gap-y-2 pt-1">
-          <span class="font-ui text-[11px] text-white/55">Также в арсенале:</span>
+          <span class="font-ui text-[11px] text-red-500">Также в арсенале:</span>
           <span
             v-for="s in alsoSkills"
             :key="s.name"
-            class="flex gap-1.5 items-center px-2.5 py-1 rounded-md border border-white/10 font-mono text-[11px] text-white/55"
+            class="flex gap-1.5 items-center px-2.5 py-1 rounded-md border border-red-500/10 font-mono text-[11px] text-red-500"
           >
-            <span aria-hidden="true" class="size-3.5 shrink-0 inline-block bg-white/55" :style="iconMask(s.icon)" />
+            <span aria-hidden="true" class="size-3.5 shrink-0 inline-block bg-red-500/55" :style="iconMask(s.icon)" />
             {{ s.name }}
           </span>
         </div>
