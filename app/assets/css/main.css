@@ -77,3 +77,15 @@
     mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  header a:is(:hover, :focus-visible, :active) img,
+  :is(#skills, #services) .text-card-foreground:is(:hover, :active) .size-5 {
+    filter: drop-shadow(-3px 0 #ff1032) drop-shadow(2px 0 #55ffbc);
+    animation: channel-slip .32s steps(1) forwards;
+  }
+  @keyframes channel-slip {
+    0%, 62% { transform: translateX(-2px) skewX(15deg); }
+    32% { transform: translateX(3px) skewX(-12deg); }
+    82%, 100% { transform: none; }
+  }
+}
