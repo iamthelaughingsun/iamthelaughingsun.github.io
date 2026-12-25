@@ -37,7 +37,7 @@ useHead({
       Перейти к содержимому
     </a>
     <AppHeader />
-    <main id="main" class="flex flex-col">
+    <main id="main" class="wrap">
       <HeroSection />
       <ProjectsSection />
       <ServicesSection />

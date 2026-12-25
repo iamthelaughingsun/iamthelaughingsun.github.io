@@ -31,30 +31,18 @@ function typeIcon(type: string) {
 </script>
 
 <template>
-  <section id="projects" class="relative flex flex-col px-6 lg:px-24 pt-24 lg:pt-32 pb-12 lg:pb-16 scroll-mt-24">
-    <!-- Dot background -->
-    <div
-      aria-hidden="true"
-      class="absolute inset-0 z-0 mask-y-from-80"
-      style="background-image: radial-gradient(#171717 1.5px, transparent 1.5px); background-size: 16px 16px;"
-    />
-
-    <div class="relative z-10 flex flex-col gap-10 lg:gap-14">
-      <!-- Section heading -->
-      <div class="flex flex-col gap-6 lg:gap-10">
-        <div class="flex flex-col gap-3">
-          <h2 class="text-white font-raleway font-bold text-[42px] lg:text-6xl leading-tight text-balance">
-            Мои <span class="text-red-500 italic tracking-tight">проекты</span>.
-          </h2>
-        </div>
-        <p class="text-[13px] lg:text-[14px] font-ui text-white/80 max-w-3xl text-pretty">
-          Скоро здесь появятся мои работы. Новости команды — в <a class="text-white underline underline-offset-4" href="https://t.me/crssrcode">Telegram-канале CRSSR</a>.
-        </p>
-      </div>
-
+  <section id="projects">
+    <div class="split items-center">
+      <h2>Проекты</h2>
+      <p v-if="!projects.length" class="text-white/75 leading-relaxed">
+        Скоро здесь появятся мои работы. Пока можно заглянуть в
+        <a class="inline-link" href="https://t.me/crssrcode">канал CRSSR</a>.
+      </p>
+    </div>
+    <div v-if="projects.length" class="mt-8">
       <!-- Category tabs -->
       <Tabs v-model="activeCategory">
-        <TabsList v-if="projects.length" class="flex flex-col lg:flex-row gap-2 lg:gap-3 h-auto bg-transparent p-0 items-start lg:items-center">
+        <TabsList class="flex flex-col lg:flex-row gap-2 lg:gap-3 h-auto bg-transparent p-0 items-start lg:items-center">
           <TabsTrigger
             v-for="cat in categories"
             :key="cat.id"
@@ -74,7 +62,7 @@ function typeIcon(type: string) {
           v-for="cat in categories"
           :key="cat.id"
           :value="cat.id"
-          :class="projects.length ? 'mt-10' : 'mt-0'"
+          class="mt-10"
         >
           <div v-if="filtered.length" class="grid lg:grid-cols-2 gap-6">
             <Card
@@ -112,7 +100,6 @@ function typeIcon(type: string) {
                         <div v-else class="size-6 rounded-full flex items-center justify-center" :style="{ backgroundColor: `color-mix(in oklab, ${project.color} 20%, transparent)` }">
                           <span aria-hidden="true" class="size-3.5 inline-block" :style="{ backgroundColor: project.color, ...iconMask('/icons/code.svg') }" />
                         </div>
-                        <GlowBlob />
                       </div>
                       <span class="font-raleway font-semibold text-white text-xl truncate">{{ project.name }}</span>
                       <Badge
@@ -224,7 +211,7 @@ function typeIcon(type: string) {
           <!-- Empty state -->
           <div v-else class="flex flex-col items-center gap-4 py-6 text-white/55">
             <span aria-hidden="true" class="size-10 inline-block bg-current" :style="iconMask('/icons/box.svg')" />
-            <p class="font-ui text-sm">Скоро…</p>
+            <p class="font-ui text-sm">В этой категории пока нет работ.</p>
           </div>
         </TabsContent>
       </Tabs>

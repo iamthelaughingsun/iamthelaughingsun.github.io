@@ -3,68 +3,45 @@ import { Button } from '@/components/ui/button'
 </script>
 
 <template>
-  <section class="relative flex flex-col items-center text-center gap-10 pt-40 lg:pt-56 pb-24 lg:pb-48 px-6 lg:px-0 overflow-hidden">
-    <!-- Grid background -->
-    <div
-      aria-hidden="true"
-      class="absolute inset-0 z-0 mask-b-from-80"
-      style="background-image: linear-gradient(to right, #80808012 1px, transparent 1px), linear-gradient(to bottom, #80808012 1px, transparent 1px); background-size: 24px 24px;"
-    />
-    <!-- Red ambient glow -->
-    <div aria-hidden="true" class="absolute inset-0 z-0 pointer-events-none" style="background: radial-gradient(ellipse 80% 50% at 50% 20%, rgba(239,68,68,0.07), transparent)" />
-
-    <!-- Heading -->
-    <h1 class="relative z-10 text-white font-raleway font-bold text-[48px] lg:text-[80px] leading-[1.08] lg:leading-[1.05] text-balance animate-fade-in">
-      Привет, я
-      <br class="lg:hidden">
-      <span class="text-red-500 italic tracking-tight"> Аки</span>.
-      <br>
-      <span class="text-red-500 italic tracking-tight">Full-stack</span>
-      <span> &amp; Mobile</span>
-      <br class="lg:hidden">
-      <span> разработчик.</span>
+  <section class="intro text-center">
+    <h1 class="font-raleway font-bold tracking-tight">
+      Привет, я <em class="name text-red-500">Аки</em>.<br>
+      Full-stack &amp; Mobile<br>разработчик.
     </h1>
-
-    <!-- Description -->
-    <p class="relative z-10 text-[13px] lg:text-[15px] font-ui text-white/80 max-w-md lg:max-w-3xl leading-relaxed text-pretty animate-fade-in [animation-delay:100ms]">
-      Живу в Москве, пишу веб-приложения и мобильные клиенты. Мой основной стек —
-      <span class="text-white">Nuxt + Go</span>. В <a class="text-white underline underline-offset-4" href="https://crssr.ru">CRSSR</a>
-      я главный разработчик и проджект. Открыт для найма.
+    <p class="mx-auto mt-7 max-w-xl text-pretty leading-relaxed text-white/75">
+      Живу в Москве. В <a class="inline-link" href="https://crssr.ru">CRSSR</a> я главный разработчик и проджект.
+      Для веба чаще всего выбираю <strong class="text-white whitespace-nowrap">Nuxt + Go</strong>,
+      для мобильных приложений — Flutter. Открыт для найма.
     </p>
-
-    <!-- CTA buttons -->
-    <div class="relative z-10 flex flex-wrap gap-3 items-center justify-center animate-fade-in [animation-delay:200ms]">
-      <Button
-        as="a"
-        href="#projects"
-        variant="outline"
-        class="flex gap-2 items-center rounded-md border border-red-500/60 bg-red-500/[0.06] hover:bg-red-500/10 hover:border-red-500 text-white text-xs font-ui h-9 px-5 touch-manipulation transition-colors duration-200"
-      >
-        <span aria-hidden="true" class="size-4 inline-block bg-current" :style="iconMask('/icons/arrow-down.svg')" />
-        Мои работы
+    <div class="mt-8 flex justify-center items-center gap-3">
+      <Button as="a" href="https://t.me/lzvrpr" class="h-11 bg-red-500 text-black hover:bg-red-400 px-4 font-semibold">
+        <span aria-hidden="true" class="size-4 bg-current" :style="iconMask('/icons/telegram.svg')" />
+        Написать<span class="hidden sm:inline -ml-1">в Telegram</span>
       </Button>
-      <Button
-        as="a"
-        href="https://github.com/iamthelaughingsun"
-        target="_blank"
-        rel="noopener noreferrer"
-        variant="outline"
-        class="flex gap-2 items-center rounded-md border-white/20 bg-transparent hover:bg-white/5 hover:border-white text-white text-xs font-ui h-9 px-5 touch-manipulation transition-colors duration-200"
-      >
-        <span aria-hidden="true" class="size-4 inline-block bg-current" :style="iconMask('/icons/github.svg')" />
+      <Button as="a" href="https://github.com/iamthelaughingsun" variant="outline" class="h-11 border-white/20 bg-transparent">
+        <span aria-hidden="true" class="size-4 bg-current" :style="iconMask('/icons/github.svg')" />
         GitHub
-      </Button>
-      <Button
-        as="a"
-        href="https://t.me/lzvrpr"
-        target="_blank"
-        rel="noopener noreferrer"
-        variant="outline"
-        class="flex gap-2 items-center rounded-md border-white/20 bg-transparent hover:bg-white/5 hover:border-white text-white text-xs font-ui h-9 px-5 touch-manipulation transition-colors duration-200"
-      >
-        <span aria-hidden="true" class="size-4 inline-block bg-current" :style="iconMask('/icons/telegram.svg')" />
-        Связаться со мной
       </Button>
     </div>
   </section>
 </template>
+
+<style scoped>
+.intro { padding: clamp(8.5rem, 14vw, 12rem) 0 clamp(5rem, 9vw, 8rem); }
+h1 { font-size: clamp(1.7rem, min(9vw, 6vw + 1rem), 5rem); line-height: 1.06; }
+.name { position: relative; display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .name::after {
+    content: 'Аки';
+    position: absolute;
+    inset: 0;
+    clip-path: inset(44% 0 34%);
+    animation: slip 7s steps(1) infinite;
+  }
+  @keyframes slip {
+    0%, 96%, 100% { transform: none; opacity: 0; }
+    97% { transform: translateX(5px); opacity: 1; }
+    99% { transform: translateX(-3px); opacity: 1; }
+  }
+}
+</style>
