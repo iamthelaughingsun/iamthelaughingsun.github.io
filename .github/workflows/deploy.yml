@@ -20,32 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      # A repo named <owner>.github.io is served from the domain root; any
-      # other repo is a project site served from /<repo>/.
-      - name: Resolve base URL
-        id: base
-        run: |
-          repo="${GITHUB_REPOSITORY#*/}"
-          case "$repo" in
-            *.github.io) echo "value=/" >> "$GITHUB_OUTPUT" ;;
-            *)           echo "value=/$repo/" >> "$GITHUB_OUTPUT" ;;
-          esac
-
-      - run: npm ci
-      - run: npm run generate
-        env:
-          NUXT_APP_BASE_URL: ${{ steps.base.outputs.value }}
-
-      - run: touch .output/public/.nojekyll
-
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .output/public
+          path: public
 
   deploy:
     needs: build
