@@ -81,7 +81,7 @@ function trapTab(e: KeyboardEvent) {
       </NuxtLink>
 
       <!-- Nav desktop pill -->
-      <nav class="hidden lg:flex items-center gap-0.5 p-1 rounded-full border border-white/10 bg-stone-950/90 backdrop-blur-sm shrink-0">
+      <nav class="hidden lg:flex items-center gap-0.5 p-1 rounded-full border border-white/10 bg-stone-950/90 backdrop-blur-sm shrink-0 absolute left-1/2 -translate-x-1/2">
         <a
           v-for="item in navItems"
           :key="item.id"
