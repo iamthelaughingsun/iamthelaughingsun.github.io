@@ -61,7 +61,7 @@ import { Button } from '@/components/ui/button'
       </Button>
       <Button
         as="a"
-        href="https://t.me/lwcwr"
+        href="https://t.me/lzvrpr"
         target="_blank"
         rel="noopener noreferrer"
         variant="outline"
