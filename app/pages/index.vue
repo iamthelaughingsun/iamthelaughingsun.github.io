@@ -24,12 +24,12 @@ useSeoMeta({
 useHead({
   htmlAttrs: { class: 'dark' },
   link: [{ rel: 'canonical', href: url }],
-  meta: [{ name: 'theme-color', content: '#05080e' }],
+  meta: [{ name: 'theme-color', content: '#0f0e0d' }],
 })
 </script>
 
 <template>
-  <div id="top" class="portfolio">
+  <div class="flex flex-col min-h-dvh">
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-1/2 focus:-translate-x-1/2 focus:z-tooltip focus:rounded-md focus:bg-base focus:px-4 focus:py-2 focus:text-sm focus:text-white focus:ring-2 focus:ring-ring"
@@ -37,7 +37,7 @@ useHead({
       Перейти к содержимому
     </a>
     <AppHeader />
-    <main id="main">
+    <main id="main" class="flex flex-col">
       <HeroSection />
       <ProjectsSection />
       <ServicesSection />
