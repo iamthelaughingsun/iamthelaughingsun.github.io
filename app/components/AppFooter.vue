@@ -1,15 +1,12 @@
-<script setup lang="ts">
-const year = new Date().getFullYear()
-</script>
-
 <template>
-  <footer class="flex flex-col items-center gap-3 py-8 px-6 border-t border-white/5">
-    <div class="flex items-center gap-2">
-      <img :src="withBase('/favicon.svg')" width="16" height="16" class="size-4 opacity-60" alt="">
-      <span class="font-raleway text-white/60 text-sm font-medium">iamthelaughingsun<span class="opacity-50">.github.io</span></span>
+  <footer id="contacts" class="spread">
+    <h2>На связи<span>.</span></h2>
+    <div class="contact-list">
+      <a href="https://t.me/lzvrpr">Telegram / @lzvrpr ↗</a>
+      <a href="mailto:lzvrpr@gmail.com">lzvrpr@gmail.com ↗</a>
+      <a href="https://discord.com/users/662613337288212496">Discord / iamthelaughingsun ↗</a>
+      <a href="https://github.com/iamthelaughingsun">GitHub / iamthelaughingsun ↗</a>
     </div>
-    <p class="font-ui text-white/55 text-[11px] text-center max-w-lg">
-      Copyright © {{ year }} iamthelaughingsun. Все права защищены.
-    </p>
+    <a class="back" href="#top">К обложке ↑</a>
   </footer>
 </template>
