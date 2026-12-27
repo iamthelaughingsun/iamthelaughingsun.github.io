@@ -47,20 +47,20 @@ function trapTab(e: KeyboardEvent) {
 </script>
 
 <template>
-  <header id="top" class="mast">
+  <header class="mast glass">
     <a class="brand" href="#top" aria-label="Аки, наверх" @click="closeMenu">
-      <img :src="withBase('/favicon.svg')" width="36" height="36" alt=""> LZVRPR
+      <img :src="withBase('/favicon.svg')" width="30" height="30" alt="">
     </a>
     <nav aria-label="Разделы" class="desktop">
       <a v-for="item in navItems" :key="item.id" :href="`#${item.id}`">{{ item.label }}</a>
     </nav>
-    <a class="write" href="#contacts">Контакты ↘</a>
+    <a class="write" href="#contacts" @click="closeMenu">Контакты</a>
     <button ref="toggleButton" class="switch" type="button" aria-controls="mobile-menu"
       :aria-expanded="mobileMenuOpen" :aria-label="mobileMenuOpen ? 'Закрыть меню' : 'Открыть меню'"
       @click="mobileMenuOpen ? closeMenu() : mobileMenuOpen = true">
-      {{ mobileMenuOpen ? '✕' : '☰' }}
+      <span aria-hidden="true" :style="iconMask(mobileMenuOpen ? '/icons/close.svg' : '/icons/menu.svg')" />
     </button>
-    <nav v-if="mobileMenuOpen" id="mobile-menu" ref="menuPanel" aria-label="Содержание" @keydown.tab="trapTab">
+    <nav v-if="mobileMenuOpen" id="mobile-menu" class="glass" ref="menuPanel" aria-label="Содержание" @keydown.tab="trapTab">
       <a v-for="item in navItems" :key="item.id" :href="`#${item.id}`" @click="closeMenu">{{ item.label }}</a>
       <a href="#contacts" @click="closeMenu">Контакты</a>
     </nav>

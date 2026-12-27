@@ -24,12 +24,12 @@ useSeoMeta({
 useHead({
   htmlAttrs: { class: 'dark' },
   link: [{ rel: 'canonical', href: url }],
-  meta: [{ name: 'theme-color', content: '#060606' }],
+  meta: [{ name: 'theme-color', content: '#05080e' }],
 })
 </script>
 
 <template>
-  <div class="book">
+  <div id="top" class="portfolio">
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-1/2 focus:-translate-x-1/2 focus:z-tooltip focus:rounded-md focus:bg-base focus:px-4 focus:py-2 focus:text-sm focus:text-white focus:ring-2 focus:ring-ring"

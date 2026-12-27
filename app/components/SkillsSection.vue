@@ -3,10 +3,11 @@ import { skillGroups, alsoSkills } from '@/data/skills'
 </script>
 
 <template>
-  <section id="skills" class="arsenal frame">
+  <section id="skills" class="spread glass">
     <div class="stack-title">
-      <h2>Стек<span>.</span></h2>
-      <p>Основной стек: Nuxt + Go</p>
+      <h2>Стек</h2>
+      <p>В основе моих проектов</p>
+      <strong>Nuxt + Go</strong>
     </div>
     <dl>
       <div v-for="group in skillGroups" :key="group.id">

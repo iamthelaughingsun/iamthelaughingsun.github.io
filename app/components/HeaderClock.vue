@@ -3,5 +3,5 @@ const { time } = useDateTime()
 </script>
 
 <template>
-  <span class="caption">Москва / {{ time }}</span>
+  <span class="clock">Москва, {{ time }}</span>
 </template>
