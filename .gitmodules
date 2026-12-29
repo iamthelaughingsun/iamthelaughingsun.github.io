@@ -1,0 +1,3 @@
+[submodule "vendor/SNRSUI"]
+	path = vendor/SNRSUI
+	url = https://github.com/iamthelaughingsun/SNRSUI.git

@@ -19,7 +19,6 @@ a {
   text-decoration: none;
 }
 a:not(.lc-button):hover,
-.picker button:hover,
 output,
 i,
 h2 span {
@@ -67,8 +66,7 @@ header {
 }
 nav,
 .brand,
-header .lc-button,
-.picker {
+header .lc-button {
   border: 1px solid var(--lc-border);
   border-radius: 50px;
   background: #171615dc;
@@ -165,32 +163,6 @@ i {
   margin: 20px auto 28px;
   letter-spacing: -0.02em;
 }
-.picker {
-  width: fit-content;
-  margin: auto;
-  padding: 6px;
-  height: 58px;
-}
-.picker label {
-  cursor: pointer;
-  position: relative;
-  gap: 12px;
-  padding: 0 14px 0 4px;
-  height: 100%;
-}
-.picker input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-}
-.picker:focus-within,
-:focus-visible {
-  outline: 2px solid var(--lc-ink);
-  outline-offset: 3px;
-}
 .swatch {
   width: 34px;
   height: 34px;
@@ -200,22 +172,6 @@ i {
 }
 code {
   font-size: 15px;
-}
-.picker button {
-  width: 42px;
-  height: 42px;
-  justify-content: center;
-  border: none;
-  border-radius: 100%;
-  background: none;
-}
-.picker button:hover {
-  background: var(--lc-soft);
-}
-.picker label:after {
-  content: "";
-  height: 22px;
-  border-right: 1px solid var(--lc-border);
 }
 [role="status"],
 small,
@@ -264,67 +220,8 @@ h3 svg.lucide {
 .row {
   height: 46px;
 }
-.poster {
-  overflow: hidden;
-}
-.art {
-  height: 144px;
-  margin: -24px -24px 0;
-  position: relative;
-  isolation: isolate;
-  background: #100f0e;
-}
-.art svg {
-  width: 100%;
-  height: 100%;
-}
-.by {
-  gap: 14px;
-  margin: -20px 0 16px;
-  position: relative;
-}
-.by .mark {
-  width: 64px;
-  height: 64px;
-  flex: none;
-  mask: none;
-  background: #242322 url("/favicon.svg") center/70% no-repeat;
-  border-radius: 50%;
-  border: 4px solid var(--lc-panel);
-}
-.by div {
-  min-width: 0;
-  padding-top: 13px;
-}
-.by strong {
-  display: block;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: 18px;
-}
 small {
   margin-top: 3px;
-}
-.sample {
-  font-size: clamp(54px, 5vw, 80px);
-  letter-spacing: -0.06em;
-}
-.start {
-  grid-column: span 2;
-}
-.start h3 {
-  margin-bottom: 6px;
-}
-pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  line-height: 1.7;
-  background: #0004;
-  border-radius: 12px;
-  padding: 14px;
-  color: var(--lc-ink);
-  font: 13px/1.7 monospace;
 }
 footer {
   padding: 34px 0 50px;
@@ -341,9 +238,7 @@ footer {
   .cards {
     grid-template-columns: 1fr;
   }
-  .start {
-    grid-column: auto;
-  }
+
   .hero {
     padding: 132px 8px 48px;
   }
@@ -371,5 +266,209 @@ footer {
   }
   h2 {
     margin-bottom: 16px;
+  }
+}
+.portfolio h1 {
+  font-size: clamp(28px, 6.1vw, 88px);
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+}
+.location,
+.cta,
+.preview label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.location {
+  margin-bottom: 20px;
+  font-variant-numeric: tabular-nums;
+  color: #ccc;
+}
+.location svg {
+  color: var(--lc-ink);
+}
+.portfolio .wave {
+  mask-image: linear-gradient(90deg, black, transparent 50%);
+  top: 120px;
+}
+.portfolio p a,
+.portfolio b {
+  color: white;
+  font-weight: 550;
+}
+.portfolio p a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.wrap > section {
+  padding: 36px 0;
+}
+.showcase,
+.bio {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 36px;
+}
+.showcase {
+  padding: 0;
+  overflow: hidden;
+}
+.showcase > div:first-child {
+  padding: 32px;
+}
+.showcase h3 {
+  font-size: 44px;
+  gap: 0;
+  letter-spacing: -0.06em;
+  margin-bottom: 10px;
+}
+.wrap p {
+  color: #c3c0be;
+  line-height: 1.65;
+  font-size: 15px;
+}
+.preview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #100f0e;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  min-height: 180px;
+}
+.portfolio .preview .wave {
+  top: 0;
+  height: 100%;
+  width: 100%;
+  mask-image: linear-gradient(90deg, black, transparent 55%);
+}
+.preview label {
+  position: relative;
+  background: var(--lc-panel);
+  padding: 10px 20px 10px 10px;
+  border: 1px solid var(--lc-border);
+  border-radius: 100px;
+}
+.preview input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.preview label:focus-within {
+  outline: 2px solid var(--lc-ink);
+}
+.cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.cards h3 {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 18px;
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+.cards p {
+  font-size: 14px;
+}
+.bio p + p {
+  margin-top: 14px;
+}
+.forecast strong {
+  display: block;
+  font: 700 40px var(--lc-title);
+  margin: 10px 0;
+  color: var(--lc-ink);
+}
+.bio small {
+  margin-top: 10px;
+}
+.lc-tabs {
+  flex-wrap: wrap;
+}
+.lc-tabs button {
+  min-width: 100px;
+}
+.lc-badge {
+  font-size: 14px;
+  padding: 10px 16px;
+}
+.bio {
+  grid-template-columns: 2fr 1fr;
+}
+.bio .lc-card {
+  align-self: start;
+}
+@media (max-width: 1100px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  nav a {
+    padding: 11px 12px;
+  }
+}
+@media (max-width: 800px) {
+  nav {
+    display: none;
+  }
+  .bio,
+  .showcase {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .showcase > div:first-child {
+    padding: 22px 22px 0;
+  }
+  .wrap > section {
+    padding: 22px 0;
+  }
+  .portfolio h1 {
+    font-size: 8.4vw;
+  }
+  .portfolio .hero p {
+    font-size: 14px;
+    max-width: 380px;
+    text-wrap: balance;
+  }
+  .portfolio .hero p br {
+    display: none;
+  }
+  .hero {
+    padding-top: 112px;
+  }
+  .cta .lc-button {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .lc-tabs {
+    border-radius: 18px;
+  }
+  .lc-tabs button {
+    flex: 1 0 33%;
+  }
+  .hero .wave {
+    opacity: 0.45;
+  }
+}
+@media (max-width: 580px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .cards h3 {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+  .lc-tabs button {
+    flex-basis: 50%;
+  }
+  .hero .wave {
+    mask-image: linear-gradient(90deg, black, transparent 28%);
   }
 }

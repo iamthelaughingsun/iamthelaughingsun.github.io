@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: "ru" },
-      title: "SNRSUI — компоненты для Vue",
+      title: "Аки — full-stack и мобильный разработчик",
       link: [{ rel: "icon", href: "/favicon.svg" }],
     },
   },

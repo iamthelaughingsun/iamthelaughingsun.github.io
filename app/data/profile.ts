@@ -1,0 +1,85 @@
+import {
+  Send,
+  PanelsTopLeft,
+  Smartphone,
+  Workflow,
+  BrainCircuit,
+  Server,
+  Container,
+  CalendarDays,
+} from "lucide-vue-next";
+export const services = [
+  {
+    title: "Telegram-боты",
+    icon: Send,
+    text: "Пишу ботов для Telegram, подключаю внешние API и базы данных.",
+  },
+  {
+    title: "Веб-приложения",
+    icon: PanelsTopLeft,
+    text: "Собираю интерфейс на Nuxt и серверную часть на Go.",
+  },
+  {
+    title: "Мобильные приложения",
+    icon: Smartphone,
+    text: "Пишу приложения на Flutter, а для нативной разработки использую Kotlin и Swift.",
+  },
+  {
+    title: "Парсеры и автоматизация",
+    icon: Workflow,
+    text: "Собираю данные из открытых источников и автоматизирую повторяющиеся задачи.",
+  },
+  {
+    title: "AI-интеграции",
+    icon: BrainCircuit,
+    text: "Подключаю языковые модели к данным проекта, пишу скиллы и MCP-инструменты для агентов.",
+  },
+  {
+    title: "Бэкенд и API",
+    icon: Server,
+    text: "Проектирую API на Go и Python, работаю с PostgreSQL, WebSocket и gRPC.",
+  },
+  {
+    title: "DevOps",
+    icon: Container,
+    text: "Упаковываю приложения в Docker и настраиваю деплой через GitHub Actions и Coolify.",
+  },
+  {
+    title: "Ведение проектов",
+    icon: CalendarDays,
+    text: "В CRSSR разбираю задачи с командой и слежу за разработкой до релиза.",
+  },
+];
+export const skills: Record<string, string[]> = {
+  Фронтенд: [
+    "Vue",
+    "Nuxt",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Tailwind CSS",
+    "Three.js",
+    "GSAP",
+  ],
+  Бэкенд: [
+    "Go",
+    "Gin",
+    "GORM",
+    "Python",
+    "FastAPI",
+    "Django",
+    "Rust",
+    "Tokio",
+    "Node.js",
+    "gRPC",
+    "WebSocket",
+    "PostgreSQL",
+    "MongoDB",
+    "Redis",
+    "ClickHouse",
+  ],
+  Мобайл: ["Flutter", "Dart", "Kotlin", "Swift"],
+  DevOps: ["Linux", "Docker", "GitHub Actions", "Caddy", "Traefik", "Coolify"],
+  AI: ["LLM-агенты", "MCP", "Ollama", "RAG", "Embeddings", "Векторные БД"],
+  Инструменты: ["Git", "Figma", "Postman", "Obsidian"],
+};
