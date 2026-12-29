@@ -31,7 +31,7 @@ const accent = ref(""),
   grid = ref(true),
   lines = ref(true),
   density = ref<number[]>([38]),
-  name = ref("Lowco"),
+  name = ref("SNRSUI"),
   tab = ref("Кнопки");
 const css = computed(() => `:root { --accent: ${accent.value}; }`);
 onMounted(() => {
@@ -40,14 +40,14 @@ onMounted(() => {
     .trim();
   accent.value = original.value;
   try {
-    const saved = localStorage.getItem("lowco-accent");
+    const saved = localStorage.getItem("snrsui-accent") ?? localStorage.getItem("lowco-accent");
     if (saved && /^#[0-9a-f]{6}$/i.test(saved)) accent.value = saved;
   } catch {}
 });
 watch(accent, (color) => {
   document.documentElement.style.setProperty("--accent", color);
   try {
-    localStorage.setItem("lowco-accent", color);
+    localStorage.setItem("snrsui-accent", color);
   } catch {}
 });
 async function copy(text: string, id: string) {
@@ -66,12 +66,12 @@ function wave(i: number) {
 }
 useSeoMeta({
   description:
-    "Lowco UI — тёмный набор компонентов Vue на Reka UI. Выберите акцент и скопируйте CSS для своего проекта.",
+    "SNRSUI — тёмный набор компонентов Vue на Reka UI. Выберите акцент и скопируйте CSS для своего проекта.",
 });
 </script>
 <template>
   <header>
-    <a class="brand" href="#top"><span class="mark" />Lowco</a>
+    <a class="brand" href="#top"><span class="mark" />SNRSUI</a>
     <nav><a href="#kit">Компоненты</a><a href="#start">Подключение</a></nav>
     <Button :href="repo" variant="outline"
       ><Github />GitHub <ArrowUpRight
@@ -90,7 +90,7 @@ useSeoMeta({
       >
         <path v-for="i in density[0] ?? 38" :key="i" :d="wave(i)" />
       </svg>
-      <h1>Lowco <i>UI</i></h1>
+      <h1>SNRS<i>UI</i></h1>
       <p>
         Компоненты для Vue на базе Reka UI.<br />Один цвет задаёт стиль всему
         интерфейсу.
@@ -138,7 +138,7 @@ useSeoMeta({
               ><div v-if="item === 'Кнопки'" class="actions">
                 <Dialog
                   title="Акцент темы"
-                  description="Скопируйте переменную в глобальные стили после подключения Lowco UI."
+                  description="Скопируйте переменную в глобальные стили после подключения SNRSUI."
                   ><template #trigger
                     ><Button>Открыть окно <ArrowUpRight /></Button
                   ></template>
@@ -224,7 +224,7 @@ useSeoMeta({
               },
               {
                 title: 'Где поменять цвет?',
-                text: 'Задайте --accent в :root после импорта стилей или измените его в lowco.css. Выбор на этой странице сохраняется только в вашем браузере.',
+                text: 'Задайте --accent в :root после импорта стилей или измените его в snrsui.css. Выбор на этой странице сохраняется только в вашем браузере.',
               },
             ]" />
           <pre>

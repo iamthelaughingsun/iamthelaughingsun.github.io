@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: "ru" },
-      title: "Lowco UI — компоненты для Vue",
+      title: "SNRSUI — компоненты для Vue",
       link: [{ rel: "icon", href: "/favicon.svg" }],
     },
   },
